@@ -6,19 +6,19 @@
 // They dont accept any parameters or return any value.
 
 //*Example 1:
-function greet() {
-  console.log("Good Morning Guys 🤩");
-}
-greet()
-greet()
+// function greet() {
+//   console.log("Good Morning Guys 🤩");
+// }
+// greet()
+// greet()
 
 //*Example 2:
-function add() {
-  let a = 10;
-  let b = 20;
-  console.log(a + b);
-}
-add();
+// function add() {
+//   let a = 10;
+//   let b = 20;
+//   console.log(a + b);
+// }
+// add();
 
 //! ii)Parameterized Function
 // It is a type of function which accepts inputs from the user through parameters.
@@ -26,29 +26,110 @@ add();
 // Parameters - are the variables which stores arguments.
 
 //*Example :
-function findingPow(x, y) {
-  console.log(x ** y) //25 //100 //2 //NaN
-}
-findingPow(5, 2)
-findingPow(10, 2)
-findingPow(2, 1, 3)
-findingPow(2)
+// function findingPow(x, y) {
+//   console.log(x ** y) //25 //100 //2 //NaN
+// }
+// findingPow(5, 2)
+// findingPow(10, 2)
+// findingPow(2, 1, 3)
+// findingPow(2)
 
 //! iii)Return Function
 // It is a type of function which sends a value back.
 // Code after return keyword will not be executed.
 
 //*Example 1:
-function proposal() {
-  return "I love you 🥳"
-}
-let rightTime = proposal()
-console.log(rightTime)
+// function proposal() {
+//   return "I love you 🥳"
+// }
+// let rightTime = proposal()
+// console.log(rightTime)
 
 //*Example 2:
-function sub(a, b) {
-  return a + b;
-  console.log("Hello");
+// function sub(a, b) {
+//   return a + b;
+//   console.log("Hello");
+// }
+// console.log(sub(10, 5));
+// console.log(sub(1, 3));
+
+//! 2)Function Expression
+// If the functions are stored in a variable,they are referred as function expression
+// Functions are treated like values.
+
+//*Example :
+// let example = function demo() {
+//   console.log("Bye")
+// }
+// example()
+
+//! i)Anonymous Function
+// They are the type of function which donot have a function name.
+// store them in a variable , commonly used as callback functions.
+
+//*Example 1:
+// let something = function () {
+//   console.log("How are you?")
+// }
+// something()
+
+//*Example 2:
+// const product = function (a,b) {
+//   console.log(a*b)
+// }
+// product(3,5)
+// product(10,2)
+
+//*Example 3:
+// const wish = function (user) {
+//   return "Welcome " + user;
+// }
+// console.log(wish("Pavan"));
+// let output = wish("Monty");
+// console.log(output)
+
+//! ii)Arrow Function
+// ES6 (2015).
+// shorter syntax to create a function.
+// doesnot have function keyword as well as function name.
+// modern js and react applications.
+// lambda expressions.
+
+//*Example 1: (Normal Arrow Function)
+let breakfast = () => {
+  console.log("Had Breakfast?")
 }
-console.log(sub(10, 5));
-console.log(sub(1, 3));
+breakfast()
+
+//*Example 2: (Parameterized Arrow Function)
+let div = (a,b)=> {
+  console.log(a/b)
+}
+div(9,3)
+div(9, 4)
+
+//*Types (Based on return keyword)
+
+//! a)Explicit Return Arrow Function
+// If you need to return a value and if you use return keyword then it is a explicit return arrow function.
+let explicit = (a, b) => {
+  return a+b
+}
+console.log(explicit(2, 3))
+
+//! b)Implicit Return Arrow Function
+// If you need to return a value and we dont use return keyword then it is a implicit return arrow function.
+// Single line expressions
+// remove return keyword as well as curly braces
+let implicit = (a,b)=> a+b
+console.log(implicit(2, 3))
+
+//!Behavior
+
+//* a)Single Parameter (No need to specify parenthesis for parameters)
+const askSomething = msg => msg
+console.log(askSomething("How is your life going on?"))
+
+//* b)No Parameters (If there are no parameters then we can replace parenthesis with underscore)
+const hadChai = _ => true
+console.log(hadChai())
