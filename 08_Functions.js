@@ -96,40 +96,101 @@
 // lambda expressions.
 
 //*Example 1: (Normal Arrow Function)
-let breakfast = () => {
-  console.log("Had Breakfast?")
-}
-breakfast()
+// let breakfast = () => {
+//   console.log("Had Breakfast?")
+// }
+// breakfast()
 
 //*Example 2: (Parameterized Arrow Function)
-let div = (a,b)=> {
-  console.log(a/b)
-}
-div(9,3)
-div(9, 4)
+// let div = (a,b)=> {
+//   console.log(a/b)
+// }
+// div(9,3)
+// div(9, 4)
 
 //*Types (Based on return keyword)
 
 //! a)Explicit Return Arrow Function
 // If you need to return a value and if you use return keyword then it is a explicit return arrow function.
-let explicit = (a, b) => {
-  return a+b
-}
-console.log(explicit(2, 3))
+//*Example:
+// let explicit = (a, b) => {
+//   return a+b
+// }
+// console.log(explicit(2, 3))
 
 //! b)Implicit Return Arrow Function
 // If you need to return a value and we dont use return keyword then it is a implicit return arrow function.
 // Single line expressions
 // remove return keyword as well as curly braces
-let implicit = (a,b)=> a+b
-console.log(implicit(2, 3))
+// let implicit = (a,b)=> a+b
+// console.log(implicit(2, 3))
 
 //!Behavior
 
 //* a)Single Parameter (No need to specify parenthesis for parameters)
-const askSomething = msg => msg
-console.log(askSomething("How is your life going on?"))
+// const askSomething = msg => msg
+// console.log(askSomething("How is your life going on?"))
 
 //* b)No Parameters (If there are no parameters then we can replace parenthesis with underscore)
-const hadChai = _ => true
-console.log(hadChai())
+// const hadChai = _ => true
+// console.log(hadChai())
+
+//! iii)Immediately invoked function expression (IIFE)
+// This type of functions are executed immediately after their declartion.
+// This type of functions are wrapped inside () and executed immediately using the same pair of parenthesis.
+// single time use.
+// avoids global scope pollution.
+
+//*Example 1:
+// (() => {
+//   console.log("Please dont be late to the class")
+// })();
+
+//*Example 2:
+// (function (a, b) {
+//   console.log(a + b)
+// })(10, 20);
+
+//*Example 3:
+// (() => {
+//   var trainer = "Ajit";
+//   console.log(trainer)
+// })();
+
+//*Example 4:
+let sum = ((a, b) => {
+  return a + b;
+})(10, 20);
+console.log(sum)
+
+//!Higher Order Functions (HOF):
+// A function can be called as HOF if -
+// i)Function takes another function as an argument.
+// ii)Function returns another function.
+
+//* i)Function takes another function as an argument.
+
+//*Example 1:
+function user(trainer, msg, fn) {
+  return fn(trainer, msg) //askQuestion("Pavan","How is your life going on?")
+}
+function askQuestion(trainer, msg) {
+  console.log("Hello " + trainer + " " + msg)
+}
+user("Pavan", "How is your life going on?", askQuestion);
+
+//*Example 2:
+let add = (a, b) => a + b;
+let sub = (a, b) => a - b;
+let mul = (a, b) => a * b;
+let div = (a, b) => a / b;
+
+let calculator = (a,b,fn) => {
+  return fn(a,b) //add(10,20) //30
+}
+console.log(calculator(10,20,add))
+console.log(calculator(10,20,sub))
+console.log(calculator(10,20,mul))
+console.log(calculator(10,20,div))
+
+//Note: The function which is passed as an argument to hof is called as callback function.
