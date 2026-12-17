@@ -158,39 +158,106 @@
 // })();
 
 //*Example 4:
-let sum = ((a, b) => {
-  return a + b;
-})(10, 20);
-console.log(sum)
+// let sum = ((a, b) => {
+//   return a + b;
+// })(10, 20);
+// console.log(sum)
 
 //!Higher Order Functions (HOF):
 // A function can be called as HOF if -
 // i)Function takes another function as an argument.
+// or
 // ii)Function returns another function.
 
 //* i)Function takes another function as an argument.
 
 //*Example 1:
-function user(trainer, msg, fn) {
-  return fn(trainer, msg) //askQuestion("Pavan","How is your life going on?")
-}
-function askQuestion(trainer, msg) {
-  console.log("Hello " + trainer + " " + msg)
-}
-user("Pavan", "How is your life going on?", askQuestion);
+// function user(trainer, msg, fn) {
+//   return fn(trainer, msg) //askQuestion("Pavan","How is your life going on?")
+// }
+// function askQuestion(trainer, msg) {
+//   console.log("Hello " + trainer + " " + msg)
+// }
+// user("Pavan", "How is your life going on?", askQuestion);
 
 //*Example 2:
-let add = (a, b) => a + b;
-let sub = (a, b) => a - b;
-let mul = (a, b) => a * b;
-let div = (a, b) => a / b;
+// let add = (a, b) => a + b;
+// let sub = (a, b) => a - b;
+// let mul = (a, b) => a * b;
+// let div = (a, b) => a / b;
 
-let calculator = (a,b,fn) => {
-  return fn(a,b) //add(10,20) //30
-}
-console.log(calculator(10,20,add))
-console.log(calculator(10,20,sub))
-console.log(calculator(10,20,mul))
-console.log(calculator(10,20,div))
+// let calculator = (a,b,fn) => {
+//   return fn(a,b) //add(10,20) //30
+// }
+// console.log(calculator(10,20,add))
+// console.log(calculator(10,20,sub))
+// console.log(calculator(10,20,mul))
+// console.log(calculator(10,20,div))
 
 //Note: The function which is passed as an argument to hof is called as callback function.
+
+//* ii)Function returns another function
+
+//*Example 1:
+// function outer() {
+//   console.log("Outer Function Executed")
+//   return function inner() {
+//     console.log("Inner Function Executed")
+//   }
+// }
+//@1st Way of executing
+// let result = outer()
+// result()
+//@2nd Way of executing
+// outer()()
+
+//*Example 2:
+// const qspiders = ()=> {
+//   let trainer = "Monty";
+//   return () => {
+//     let subject = "Python";
+//     return () => {
+//       let durationInDays = 90
+//       return () => {
+//         console.log("Hi There ! Myself "+trainer+",I teach "+subject+" in "+durationInDays+" days")
+//       }
+//     }
+//   }
+// }
+//@1st Way of executing
+// let step1 = qspiders()
+// let step2 = step1()
+// let step3 = step2()
+// step3()
+//@2nd Way of executing (Currying)
+// qspiders()()()()
+
+//*Example 3:
+// function lunch() {
+//   const restaurant = "Krishnapattnam";
+//   return function () {
+//     return () => {
+//       console.log(restaurant)
+//     }
+//   }
+// }
+//@1st Way of executing
+// let l1 = lunch()
+// let l2 = l1()
+// l2()
+
+//@2nd Way of executing (Currying)
+// lunch()()()
+
+//!Function Currying
+// It is the process of transforming a function taking multiple arguments into nested series of function each taking single argument.
+
+//*Function taking multiple arguments
+function add1(a, b, c) {
+  return a + b + c;
+}
+console.log(add1(10, 20, 30));
+
+//*Nested series of function each taking single argument.
+let add2 = a => b => c => a + b + c;
+console.log(add2(10)(20)(30))
