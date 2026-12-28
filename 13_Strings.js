@@ -128,28 +128,53 @@
 // checks weather the given substring is present in the original string or not
 // if present it returns true else returns false.
 // -ve index are converted to zero
-let subject = "Core Java";
-console.log(subject.includes("r")) //true
-console.log(subject.includes("z")) //false
-console.log(subject.includes("re", 2)) //true
-console.log(subject.includes("re", 3)) //false
-console.log(subject.includes("ava", -100)) //true
+// let subject = "Core Java";
+// console.log(subject.includes("r")) //true
+// console.log(subject.includes("z")) //false
+// console.log(subject.includes("re", 2)) //true
+// console.log(subject.includes("re", 3)) //false
+// console.log(subject.includes("ava", -100)) //true
 
 //!9)indexOf(searchString,startIndex)
 // returns the index of the first occurence of a string
 // if present it returns index else returns -1.
 // -ve index are converted to zero
-let subject = "Core Java";
-console.log(subject.indexOf("r")) //2
-console.log(subject.indexOf("z")) //-1
-console.log(subject.indexOf("re", 2)) //2
-console.log(subject.indexOf("re", 3)) //-1
-console.log(subject.indexOf("ava", -100)) //6
-console.log(subject.indexOf("a", 3)) //6
-console.log(subject.indexOf("a", 7)) //8
+// let subject = "Core Java";
+// console.log(subject.indexOf("r")) //2
+// console.log(subject.indexOf("z")) //-1
+// console.log(subject.indexOf("re", 2)) //2
+// console.log(subject.indexOf("re", 3)) //-1
+// console.log(subject.indexOf("ava", -100)) //6
+// console.log(subject.indexOf("a", 3)) //6
+// console.log(subject.indexOf("a", 7)) //8
 
 //!10)split(separator)
 // divides the string based on the separator and returns output in the form of array
-let iplTeams = "SRH RCB DC KKR"
-console.log(iplTeams.split(" ")) //["SRH","RCB","DC","KKR"]
-console.log(iplTeams.split("R")) //["S","H ","CB DC KK",""]
+// let iplTeams = "SRH RCB DC KKR"
+// console.log(iplTeams.split(" ")) //["SRH","RCB","DC","KKR"]
+// console.log(iplTeams.split("R")) //["S","H ","CB DC KK",""]
+
+//!11)startsWith(searchValue,startIndex)
+// checks weather the given string starts with the search value or not
+// If it starts with the search value it returns true else returns false
+// negative index are treated as Zero.
+// default startIndex is considered as zero.
+// let str11 = "Good Morning Guys"
+// console.log(str11.startsWith("G")) //true
+// console.log(str11.startsWith("r")) //false
+// console.log(str11.startsWith("Go",0)) //true
+// console.log(str11.startsWith("Go",5)) //false
+// console.log(str11.startsWith("Go", -100)) //true
+
+//!12)endsWith(searchValue,length)
+// checks weather the given string ends with the search value or not
+// If it ends with the search value it returns true else returns false
+// negative length are treated as Zero.
+// default length depends upon the string length
+// let str12 = "Chicken Biryani"
+// console.log(str12.endsWith("ni")) //true
+// console.log(str12.endsWith("ri")) //false
+// console.log(str12.endsWith("ryan",14)) //true
+// console.log(str12.endsWith("ryan",13)) //false
+// console.log(str12.endsWith("ryan",-100)) //false
+// console.log(str12.endsWith("",-100)) //true
