@@ -101,23 +101,105 @@
 // checks weather the searchElement is present in the given original array or not.
 // returns true if the element is present else returns false.
 // supports negative indexing.
-let lunch = ["FriedRice", "WhiteRice", "Biryani", "CurdRice"]
-console.log(lunch.includes("Biryani")) //true
-console.log(lunch.includes("Egg")) //false
-console.log(lunch.includes("FriedRice", 2)) //false
-console.log(lunch.includes("Biryani", 2)) //true
-console.log(lunch.includes("Biryani", -3)) //true
-console.log(lunch.includes("Biryani", -1)) //false
+// let lunch = ["FriedRice", "WhiteRice", "Biryani", "CurdRice"]
+// console.log(lunch.includes("Biryani")) //true
+// console.log(lunch.includes("Egg")) //false
+// console.log(lunch.includes("FriedRice", 2)) //false
+// console.log(lunch.includes("Biryani", 2)) //true
+// console.log(lunch.includes("Biryani", -3)) //true
+// console.log(lunch.includes("Biryani", -1)) //false
 
 //!7)indexOf(searchElement,startIndex)
 // returns the index of the first occurence of the searchElement from the original Array.
 // if the element is present it returns index else returns -1
 // supports negative indexing.
-let distraction = ["Instagram", "Call", "Late", "Girls", "Call"];
-console.log(distraction.indexOf("Instagram")) //0
-console.log(distraction.indexOf("Call")) //1
-console.log(distraction.indexOf("Whatsapp")) //-1
-console.log(distraction.indexOf("Call", 2)) //4
-console.log(distraction.indexOf("Late", 3)) //-1
-console.log(distraction.indexOf("Late", -4)) //2
-console.log(distraction.indexOf("Late", -2)) //-1
+// let distraction = ["Instagram", "Call", "Late", "Girls", "Call"];
+// console.log(distraction.indexOf("Instagram")) //0
+// console.log(distraction.indexOf("Call")) //1
+// console.log(distraction.indexOf("Whatsapp")) //-1
+// console.log(distraction.indexOf("Call", 2)) //4
+// console.log(distraction.indexOf("Late", 3)) //-1
+// console.log(distraction.indexOf("Late", -4)) //2
+// console.log(distraction.indexOf("Late", -2)) //-1
+
+//!8)slice(startIndex,endIndex)
+// extract a portion of an array and returns a new array.
+// startIndex is included whereas endIndex is excluded.
+// supports negative indexing.
+// If startIndex is greater than endIndex it returns empty array.
+// doesnot modify original array.
+// let lastDayOfYear = ["Drinking", "Sleep", "Cake", "Dancing", "Roam"]
+// console.log(lastDayOfYear.slice(1, 4)) //['Sleep', 'Cake', 'Dancing']
+// console.log(lastDayOfYear.slice(2, 3)) //['Cake']
+// console.log(lastDayOfYear.slice(0, 0)) //[]
+// console.log(lastDayOfYear.slice(-5, -3)) // ['Drinking', 'Sleep']
+// console.log(lastDayOfYear.slice(-4, 3)) //['Sleep', 'Cake']
+// console.log(lastDayOfYear.slice(4, 0)) //[]
+// console.log(lastDayOfYear) //['Drinking', 'Sleep', 'Cake', 'Dancing', 'Roam']
+
+//!9)splice(startIndex,deleteCount,elementsToBeAdded)
+// used to modify the elements of an array.
+// in simple words this method helps to add,update,delete the elements of an array
+// supports negative indexing.
+// splice method returns array of deleted elements
+// modifies original array
+
+// let newYear = ["Gym", "WakeUpEarly"]
+// console.log(newYear)
+
+//@Add
+// newYear.splice(1, 0, "EatHealthy", "StopDrinking")
+// console.log(newYear) //['Gym', 'EatHealthy', 'StopDrinking', 'WakeUpEarly']
+
+//@Update
+// newYear.splice(3, 1, "WakeUpLate")
+// console.log(newYear) // ['Gym', 'EatHealthy', 'StopDrinking', 'WakeUpLate']
+
+//@Delete
+// newYear.splice(1, 2)
+// console.log(newYear) //['Gym', 'WakeUpLate']
+
+//@Negative Indexing
+// newYear.splice(-2, 1, "LearnNewSkill", "EarnMoney")
+// console.log(newYear) //['LearnNewSkill', 'EarnMoney', 'WakeUpLate']
+
+//!Higher Order Methods
+// accept callback functions as an argument.
+// they simplying the concept of looping.
+// widely used in modern javascript and react applications.
+
+//!1)forEach(fn(element,index,array))
+// itterates upon the array elements and perform a specific operartion.
+// it cannot return values if returned give undefined.
+let trainers = ["Monty", "Pavan", "Deva"]
+trainers.forEach((element,index,array) => {
+  console.log(element+" 💥")
+  console.log(element.toUpperCase())
+  console.log(element.length)
+  console.log(element[0])
+  console.log(index)
+  console.log(array)
+})
+
+let forEachOutput = trainers.forEach((hero) => {
+  return `Namaste ${hero}`
+})
+console.log(forEachOutput)
+
+//!2)map(fn(element,index,array))
+// itterates upon the array elements and perform a specific operartion.
+// it returns an array of transformed elements
+trainers = ["Monty", "Pavan", "Deva"]
+trainers.map((element,index,array) => {
+  console.log(element+" 💥")
+  console.log(element.toUpperCase())
+  console.log(element.length)
+  console.log(element[0])
+  console.log(index)
+  console.log(array)
+})
+
+let mapOutput = trainers.map((hero) => {
+  return `Namaste ${hero}`
+})
+console.log(mapOutput)
